@@ -42,6 +42,11 @@ h2 {
     padding-bottom: 0.5rem;
 }
 
+/* Every heading clears any floats automatically */
+h2 {
+    clear: both;
+}
+
 blockquote {
     font-style: italic;
     font-size: 1.15rem;
@@ -75,6 +80,14 @@ caption {
     color: var(--accent);
     width: 100%;
     border: 2px solid var(--line);
+    display: flow-root; /* Contains the floated hero figure inside */
+}
+
+/* About page section container styling for float containment */
+.about-intro {
+    border: 2px solid var(--line);
+    padding: 1rem;
+    display: flow-root;
 }
 
 .warning {
@@ -218,6 +231,34 @@ textarea:focus {
     font-size: 0.85rem;
     color: #ffffff;
     background-color: rgba(138, 20, 88, 0.8);
+}
+
+/* --- CARDS LAYOUT FOR TRAIL/CHARACTER GROUPS --- */
+.trail-groups {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.group {
+    display: inline-block;
+    vertical-align: top;
+    width: 32%;
+    padding: 1rem;
+    margin-right: 1.5%;
+    margin-bottom: 1rem;
+    background-color: rgba(138, 20, 88, 0.12);
+    border: 2px solid var(--line);
+    border-radius: 6px;
+}
+
+.group strong {
+    display: block;
+    text-align: center;
+}
+
+.group ul {
+    margin: .5rem 0 0;
+    padding-left: 1.1rem;
 }
 
 /* --- CONSOLIDATED NAV BLOCK --- */
