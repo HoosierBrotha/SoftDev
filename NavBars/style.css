@@ -188,3 +188,50 @@ li::marker {
     background-color: var(--dark);
     color: #ffffff;
 }
+
+
+
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.card {
+    flex: 1 1 12rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.card a {
+    margin-top: auto;
+}
+
+
+.feature {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.feature img {
+    width: 40%;
+}
+
+.feature .words {
+    flex: 1;
+}
+
+
+footer {
+    display: flex;
+    justify-content: space-between;
+}
