@@ -16,9 +16,15 @@
 <header>
     <nav>
         <ul>
-            <li><a href="index.html"><span class="fa-solid fa-house" aria-hidden="true"></span>Home</a></li>
-            <li><a href="characters.html"><span class="fa-solid fa-users" aria-hidden="true"></span>Characters</a></li>
-            <li><a href="abouut.html"><span class="fa-solid fa-user" aria-hidden="true"></span>About Me</a></li>
+            <li><a href="index.html"><span class="fa-solid fa-house" aria-hidden="true"></span>Home</a></li>           
+            <li><a href="abouut.html" aria-current="page"><span class="fa-solid fa-user" aria-hidden="true"></span>About Me</a></li>
+            <li class="dropdown">
+            <a href="characters.html"><span class="fa-solid fa-users" aria-hidden="true"></span>Characters</a>
+            <ul class="dropdown-menu">
+            <li><a href="characters.html#main-characters">Main Characters</a></li>
+            <li><a href="characters.html#character-roles">Character Roles</a></li>
+    </ul>
+</li>
             <li><a href="contact.html"><span class="fa-solid fa-envelope" aria-hidden="true"></span>Contact</a></li>
         </ul>
     </nav>
@@ -34,8 +40,7 @@
         <!-- About page section with float containment and left-floated image -->
         <div class="about-intro">
             <img src="images/nightcity.jpg.jpg"
-                 alt="Night City filled with futuristic buildings and neon lights"
-                 style="float: left; width: 45%; margin: 0 1.5rem .5rem 0;">
+             alt="Night City filled with futuristic buildings and neon lights">
 
             <p>
                 My name is Tristan Stallcup, I go to Warren, and this is my first
@@ -86,7 +91,7 @@
         <ul>
             <li>
                 "Night City" by instacodez,
-                via <a href="https://www.flickr.com">flicklr</a>,
+                via <a href="https://www.Flickr.com">flicklr</a>,
                 <a href="https://www.flickr.com/instacodez/license">CC.40</a>.
             </li>
         </ul>

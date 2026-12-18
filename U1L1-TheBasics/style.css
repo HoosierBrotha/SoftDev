@@ -153,6 +153,7 @@ a:active {
 
 iframe {
     max-width: 100%;
+    border: 0;
 }
 
 .contents {
@@ -210,6 +211,11 @@ textarea:focus {
 }
 
 /* --- FIGURE & HERO STYLING --- */
+.hero-float {
+    float: right;
+    width: 50%;
+    margin: 0 0 .5rem 1.5rem;
+}
 .hero {
     position: relative;
     border: 4px solid #ffffff;
@@ -287,6 +293,8 @@ nav {
         letter-spacing: .06em;
         font-weight: 600;
         text-decoration: none;
+        display: block;
+        padding: .5rem;
 
         &:link, &:visited {
             color: #ffffff;
@@ -301,5 +309,337 @@ nav {
 
     span {
         margin-right: 8px;
+    }
+}
+
+
+/* ==================================
+   PROJECT 2 - NEW CSS FEATURES
+   ================================== */
+
+
+/* FEATURE 1: POSITION AND FLOAT */
+
+/* Keeps the navigation at the top while scrolling */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Floats the About page image */
+.about-intro img {
+    float: left;
+    width: 45%;
+    margin: 0 1.5rem .5rem 0;
+}
+
+/* Keeps floated content inside its container */
+.about-intro {
+    display: flow-root;
+}
+
+/* Keeps image captions over the bottom of images */
+.hero {
+    position: relative;
+}
+
+.hero figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+
+/* FEATURE 2: ADVANCED SELECTORS */
+
+/* Child combinator */
+nav > ul {
+    list-style: none;
+}
+
+/* Adjacent sibling combinator */
+h1 + p {
+    margin-top: .5rem;
+}
+
+/* Focus pseudo-class */
+form:focus-within {
+    border-color: var(--accent);form:focus-within {
+    outline: 2px solid var(--accent);
+    padding: 1rem;
+}
+}
+
+/* Checked pseudo-class */
+input:checked + label {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Pseudo-element */
+.group strong::before {
+    content: "✦ ";
+    color: var(--accent);
+}
+
+
+/* FEATURE 3: DROPDOWN NAVIGATION */
+
+/* Dropdown menu */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 13rem;
+    padding: .5rem;
+    background-color: var(--dark);
+    border: 1px solid var(--line);
+    z-index: 101;
+}
+
+/* Dropdown links */
+.dropdown-menu li {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: .75rem;
+}
+
+/* Opens dropdown with mouse or keyboard */
+.dropdown:hover > .dropdown-menu,
+.dropdown:focus-within > .dropdown-menu {
+    display: block;
+}
+
+
+/* FEATURE 4: FLEXBOX */
+
+/* Header layout */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Navigation layout */
+nav > ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Makes cards equal-height and responsive */
+.trail-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.group {
+    flex: 1 1 15rem;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    width: auto;
+}
+
+
+/* FEATURE 5: CSS GRID */
+
+/* Add class="content-grid" to a section you want in a grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+/* Makes an item span both columns */
+.content-grid .grid-wide {
+    grid-column: span 2;
+}
+
+
+/* FEATURE 6: MEDIA QUERY */
+
+/* FEATURE 7: GRADIENTS AND TRANSITIONS */
+
+/* Gradient background */
+main {
+    background: linear-gradient(
+        135deg,
+        rgba(138, 20, 88, 0.25),
+        var(--background) 70%
+    );
+}
+
+/* Smooth transitions for links, buttons, and cards */
+a,
+button,
+.group {
+    transition: background-color .3s ease,
+                color .3s ease,
+                transform .3s ease,
+                box-shadow .3s ease;
+}
+
+/* Smooth hover effects */
+a:hover,
+button:hover,
+.group:hover {
+    transition: background-color .3s ease,
+                color .3s ease,
+                transform .3s ease,
+                box-shadow .3s ease;
+}
+
+
+/* FEATURE 8: TRANSFORMS AND ANIMATIONS */
+
+/* Moves cards slightly when hovered */
+.group:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(255, 105, 180, .25);
+}
+
+/* Animated heading */
+h1 {
+    animation: neonPulse 3s ease-in-out infinite alternate;
+}
+
+/* Heading animation */
+@keyframes neonPulse {
+    from {
+        text-shadow: 0 0 5px var(--accent);
+    }
+
+    to {
+        text-shadow: 0 0 18px var(--accent),
+                     0 0 28px var(--dark);
+    }
+}
+
+/* Dropdown menu */
+nav .dropdown {
+    position: relative;
+}
+
+nav .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 12rem;
+    background: var(--dark);
+    padding: .5rem;
+    z-index: 20;
+}
+
+nav .dropdown:hover > .dropdown-menu,
+nav .dropdown:focus-within > .dropdown-menu {
+    display: block;
+}
+
+nav .dropdown-menu li {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+nav .dropdown-menu a {
+    display: block;
+    padding: .5rem;
+}
+
+/* Current page */
+nav a[aria-current="page"] {
+    background: var(--light);
+    color: var(--dark);
+    text-decoration: underline;
+}
+
+/* Keyboard focus */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Grid layout */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.grid-wide {
+    grid-column: span 2;
+}
+
+/* Smooth transitions */
+a,
+button,
+.group {
+    transition: background-color .3s ease,
+                color .3s ease,
+                transform .3s ease,
+                box-shadow .3s ease;
+}
+
+/* FEATURE 6: SMALL SCREEN LAYOUT */
+/* Keep this media query at the very bottom */
+
+@media (max-width: 40rem) {
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-grid .grid-wide {
+        grid-column: span 1;
+    }
+
+    .trail-groups {
+        flex-direction: column;
+    }
+
+    .group {
+        width: 100%;
+    }
+
+    .about-intro img {
+        float: none;
+        width: 100%;
+        margin: 0 0 1rem 0;
+    }
+
+    .hero-float {
+        float: none;
+        width: 100%;
+        margin: 0 0 1rem 0;
+    }
+
+    nav {
+        padding: .5rem;
+    }
+
+    nav > ul {
+        flex-wrap: wrap;
+        gap: .25rem;
+    }
+
+    header, main, footer {
+        padding: 1rem;
+    }
+
+    body {
+    overflow-x: clip;
     }
 }
